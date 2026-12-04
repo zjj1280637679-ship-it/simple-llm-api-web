@@ -84,3 +84,18 @@ test('A3: StreamPainter coalesces 50 deltas into 1 rAF paint, pauses when hidden
   assert.equal(textNode.textContent, 'chunk-final');
   assert.equal(saveCalls, 2);
 });
+
+import { readFile } from 'node:fs/promises';
+test('editorial craft polish enforces concentric radii, tabular numerals, CJK rhythm, empty-state anchor and reduced-motion-safe transitions', async () => {
+  const css = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
+  const vcss = await readFile(new URL('../src/video-workspace.css', import.meta.url), 'utf8');
+  assert.match(css, /\.composer-area \.compose\s*\{[^}]*padding:\s*6px;\s*border-radius:\s*28px/);
+  assert.match(css, /\.setup-card\s*\{[^}]*border-radius:\s*24px;\s*padding:\s*20px/);
+  assert.match(css, /\.assistant-message\s*\{[^}]*max-width:\s*min\(680px,\s*100%\)/);
+  assert.match(css, /font-variant-numeric:\s*tabular-nums/);
+  assert.match(vcss, /font-variant-numeric:\s*tabular-nums/);
+  assert.match(css, /\.reply-text\s*\{[^}]*font-size:\s*15px;\s*line-height:\s*1\.72/);
+  assert.match(css, /#thread\[aria-label="对话历史"\] > \.thread-inner:empty::before/);
+  assert.match(css, /@media \(prefers-reduced-motion: no-preference\)/);
+  assert.match(css, /@starting-style/);
+});

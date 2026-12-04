@@ -405,3 +405,240 @@ settings stay beside the composer. */
 .setup-card.old .card-type,.setup-card.old .model-note,.setup-card.old .disabled-tag{color:var(--muted)}
 .setup-card.old input,.setup-card.old textarea,.setup-card.old select{color:var(--fg);-webkit-text-fill-color:var(--fg);opacity:1}
 .image-choice-group{margin:14px 0}.image-choice-group>span{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}.image-more-ratios{margin:14px 0}.image-more-ratios summary{cursor:pointer;font-size:13px}.image-more-ratios .chips{margin-top:10px}.image-selection{display:block;font-size:13px;margin-top:12px;overflow-wrap:anywhere}.size-menu{max-height:calc(100dvh - 120px);overflow-y:auto}
+
+/* Editorial craft polish: concentric geometry, tabular typography, calm whitespace & spring motion. */
+:root {
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* 1. Layout & concentric corner geometry (R_outer = R_inner + padding) */
+.tabs {
+  padding: 4px;
+  border-radius: 14px;
+}
+.tab {
+  border-radius: 10px;
+  font-weight: 500;
+}
+.tab.active {
+  font-weight: 600;
+}
+.composer-area .compose {
+  padding: 6px;
+  border-radius: 28px;
+}
+.composer-area .compose:has([data-image-control]) {
+  padding: 8px;
+  border-radius: 24px;
+}
+.card-wrap {
+  width: min(620px, 100%);
+  margin: 20px 0;
+}
+.setup-card {
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 6px 24px rgba(24, 37, 28, 0.045);
+}
+.assistant-message {
+  max-width: min(680px, 100%);
+}
+@media (max-width: 640px) {
+  .setup-card {
+    border-radius: 20px;
+    padding: 16px;
+  }
+}
+
+/* 2. Typography: tabular numerals, CJK long-form rhythm & 3-step weight scale */
+.compose-metrics,
+.reply-metrics,
+.card-chart output,
+.size-dim,
+.matrix-pixels,
+.local-storage-panel {
+  font-variant-numeric: tabular-nums;
+}
+.reply-text {
+  font-size: 15px;
+  line-height: 1.72;
+  letter-spacing: 0.005em;
+  color: var(--fg);
+  text-wrap: pretty;
+}
+.bubble {
+  font-size: 15px;
+  line-height: 1.62;
+  padding: 12px 16px;
+  border-radius: 20px 20px 6px 20px;
+}
+.reasoning-text {
+  font-size: 14px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.brand,
+.menu-heading,
+.quality-option.sel,
+.size-name,
+.size-btn,
+.uniform-btn,
+.formfield > label,
+.formlabel,
+.session.active,
+.history-heading h1 {
+  font-weight: 600;
+}
+.compose-metrics strong,
+.reply-metrics strong {
+  font-weight: 500;
+}
+.size-dim,
+.matrix-pixels {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+/* 3. Whitespace: zero-JS calm first-screen anchor & grouped Q&A 8px rhythm */
+.thread-inner {
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+.message {
+  margin: 24px 0;
+}
+.message.user {
+  margin: 28px 0 12px;
+}
+.message.user + .message {
+  margin-top: 12px;
+}
+.assistant-label {
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+#thread > .thread-inner:empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(62dvh - var(--navigation-clearance, 72px));
+  text-align: center;
+  padding-inline: 16px;
+  user-select: none;
+}
+#thread > .thread-inner:empty::before {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  margin-bottom: 8px;
+  text-wrap: pretty;
+}
+#thread > .thread-inner:empty::after {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 30em;
+  text-wrap: pretty;
+}
+#thread[aria-label="对话历史"] > .thread-inner:empty::before {
+  content: "开始一段安静的对话";
+}
+#thread[aria-label="对话历史"] > .thread-inner:empty::after {
+  content: "密钥仅驻留本页内存 · 直接输入问题，或点左下角 ＋ 配置连接";
+}
+#thread[aria-label="图片历史"] > .thread-inner:empty::before {
+  content: "描述画面，按比例生成";
+}
+#thread[aria-label="图片历史"] > .thread-inner:empty::after {
+  content: "在下方选择长宽比与分辨率 · 每次调用前均会独立确认";
+}
+
+/* 4. Motion: compositor-only spring micro-feedback, discrete popovers & reduced-motion parity */
+.tab,
+.chip,
+.circle,
+.send,
+.uniform-btn,
+.size-btn,
+.inline-item,
+.plus-menu button,
+.reasoning-menu button,
+.reasoning-trigger,
+.matrix-choice,
+.quality-option,
+.history-open,
+.history-row-menu button,
+.local-storage-actions button,
+.local-save-notice {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+}
+.fieldrow input,
+.block-input,
+.native-select,
+.fieldrow > .setting-text,
+.composer-area .compose {
+  transition: border-color 160ms ease, box-shadow 180ms ease, background-color 160ms ease;
+}
+.composer-area .compose:focus-within {
+  border-color: #96b2a0;
+  box-shadow: 0 10px 34px rgba(24, 37, 28, 0.11);
+}
+@media (prefers-color-scheme: dark) {
+  .composer-area .compose:focus-within {
+    border-color: #5b826b;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.42);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .circle,
+  .send,
+  .tab,
+  .chip,
+  .uniform-btn,
+  .size-btn,
+  .matrix-choice {
+    transition: transform 140ms var(--ease-out-expo), background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+  }
+  .circle:active:not(:disabled),
+  .send:active:not(:disabled) {
+    transform: scale(0.93);
+  }
+  .chip:active:not(:disabled),
+  .uniform-btn:active:not(:disabled),
+  .size-btn:active:not(:disabled),
+  .tab:active:not(.active),
+  .matrix-choice:active:not(:disabled) {
+    transform: scale(0.975);
+  }
+  .floating-menu,
+  .plus-menu,
+  .size-menu,
+  .reasoning-menu,
+  .inline-list {
+    transition: opacity 180ms var(--ease-spring), translate 180ms var(--ease-spring), display 180ms allow-discrete, overlay 180ms allow-discrete;
+    transition-behavior: allow-discrete;
+  }
+  @starting-style {
+    .floating-menu,
+    .plus-menu,
+    .size-menu,
+    .reasoning-menu,
+    .inline-list {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+  .local-storage-panel[open] {
+    transition: opacity 200ms var(--ease-spring), scale 200ms var(--ease-spring), display 200ms allow-discrete, overlay 200ms allow-discrete;
+    transition-behavior: allow-discrete;
+  }
+  @starting-style {
+    .local-storage-panel[open] {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+}
