@@ -376,7 +376,7 @@ export function createVideoWorkspace({document=globalThis.document,window=global
       else if(action==='video-copy-id'){const job=find(element.dataset.uid),identity=job?.id||job?.idempotencyKey;if(identity){if(!window?.navigator?.clipboard?.writeText)throw new Error('浏览器不支持复制，请手动选择任务或请求编号。');await window.navigator.clipboard.writeText(identity);state.notice=job.id?'已复制任务 ID。':'已复制请求编号，可用于服务端日志核对。';notify();}}
     }catch(error){state.error=clean(error.message);notify();}return true;
   }
-  function handleKeydown(event){if(event?.target?.id!=='video-draft')return false;if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();void submit();return true;}return false;}
+  function handleKeydown(event){if(event?.target?.id!=='video-draft')return false;const coarse=Boolean(window?.matchMedia?.('(pointer: coarse)')?.matches);if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing&&event.keyCode!==229&&!coarse){event.preventDefault();void submit();return true;}return false;}
   function dispose(){if(disposed)return;save();disposed=true;if(timer!==null)clock.clearTimeout(timer);for(const item of controllers)item.abort();controllers.clear();credentials.clear();secrets.clear();state.key='';state.files=[];for(const job of state.jobs)if(job.mediaUrl)(window?.URL||globalThis.URL).revokeObjectURL(job.mediaUrl);root=null;}
   return {markup,mount,handleClick,handleInput,handleChange,handleKeydown,snapshot,dispose,
     connect,setConnection,addFiles,submit,restoreJob,refreshJob,cancelJob,downloadJob,importConnection};

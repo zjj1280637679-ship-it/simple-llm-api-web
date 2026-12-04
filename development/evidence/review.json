@@ -202,7 +202,7 @@
     "src/stream-painter.js": "93bbd70fa50d14613bc2dec8e7ce5c19efa13eebd45eb2e864fd2578d94ae37d",
     "src/stream.js": "d28d9239a7964012ec63d4ad8234269f94fcae47a2ae799eea4df40004c8ea28",
     "src/styles.css": "4e1a8ddfdb2bf7e61b53885d60d5ef613383b51009b9862505a3874691cb2695",
-    "src/transport-evidence.js": "8e2986d482f07853a9d3c5caadb672612a4123dabff99d6cd8b7b258abff4491",
+    "src/transport-evidence.js": "8e2986d482f07853a9d3c5caadb6726133dabff99d6cd8b7b258abff4491",
     "src/usage.js": "af819ec40311e6cfba3f72e951d604bd654c54703a8e5d2f9dbfdaabb27c0d2f",
     "src/video-api.js": "d749ba6d71ff0a94912c8c299cee8158cd71fd03731ec11f7b593c1d2e616654",
     "src/video-workspace.css": "044884616a83ec024543347bfe517997091ad3ba6b79b31627e9e389c3067580",
@@ -210,7 +210,7 @@
     "src/view-markup.js": "2de17bc4bee74855a6a315d6fccd0c7174577c9a1edcf632cf677c6a0a59dfca",
     "src/view-position.js": "342a8962786b8642a15e823b34b9eabb81ed3cd1e852309bc3b6422af6026ebd",
     "src/workbench-cards.js": "19919463e83c606579796220429f14807bd094aacea2bdcb5e7e25e6d2bc805e",
-    "src/workbench.js": "48ab4eac76af0c1d828e42a0ff09862b45361b6ebbc2fa9a6f0715b975c822b1",
+    "src/workbench.js": "ade85545dcb8e9a572dfc6a4ca7a1864d9e8487317bebcccc1cb93649ac1aed2",
     "src/workspace-storage.js": "67171ee7946a635b81367a2687f691ba43ffa3cb260b19fbfcda6b54fd81cb9d",
     "tests/agent.test.js": "ac35f50e2379bd225768cb0c1ec8a4261650068af6d8f795b5d3c609709ff960",
     "tests/anthropic.test.js": "428989010cc34074b63bf725e2767973780cb292d77ab782d66a21aa7b0d9259",
@@ -219,7 +219,7 @@
     "tests/attachments.test.js": "e20dd7cd26078931cdec4b0f465ade6f9f18902a49f662f7c35e69619b321792",
     "tests/browser-syntax.test.js": "72129caa6a2f8406c814217f775c7ad568b038d434d6b841a61784e8e1328010",
     "tests/browser/anthropic.html": "9f39cb2e53fc1eb8b0ecfbd8e3fccf75c22c80881fe415738a7d799056cc8d28",
-    "tests/browser/attachments.html": "7248cb85982f5184a513a3078effc4e0477040145866568a5a99f6ff61eee2c9",
+    "tests/browser/attachments.html": "7248cb85982f5184a513a3078effc4e0477040145866568a5199f6ff61eee2c9",
     "tests/browser/credential-integrity.html": "a9808270dfb8a60efe3a5eb3d6929da69ae9be6b6cf74250ecd79ca9e671053d",
     "tests/browser/persistence.html": "200b35e11ed50d337c6996d7d14058fb1a2d2d74dc7d9f15976baa9764b12141",
     "tests/browser/public-thinking.html": "231e1cfc24a41073f5c9a2e783e6a5dfb60730e3482b0071ff7047f0d3766037",
@@ -282,7 +282,7 @@
     "tests/view-position.test.js": "b7e98f54c2cfc88ed96dbe3be31e447283214f40c191b7de62647bfebedfcc63"
   },
   "scope": "Input fingerprints updated for P0+P1 side-arc: SSE data:null tolerance, responseMode (stream/json) toggle, Safari keyCode===229 & coarse-pointer Enter guard, rAF-throttled stream painter with hidden-tab flush, 44x44px mobile touch targets, contrast floor, and zero-overlap in-composer storage notice. Previously recorded command outputs remain historical reviewedBase results; current GitHub Actions CI independently verifies on Node 24.",
-  "inputFingerprintUpdatedAt": "2026-12-04T22:13:00.000Z",
-  "inputFingerprintSource": "1c117424f4c2d7b6de1593e8b69184a13b8684c9",
+  "inputFingerprintUpdatedAt": "2026-12-04T22:26:34.927Z",
+  "inputFingerprintSource": "P0/P1 side-arc SSE/IME/rAF + mobile storage banner dock & WCAG ergonomics",
   "historicalReviewSource": "84cf1edb3bb5cce4357085190714e019a536f1b4"
 }
