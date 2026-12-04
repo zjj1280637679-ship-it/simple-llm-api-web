@@ -75,6 +75,7 @@ function connectionCard(m) {
   const d=get(),old=m.id!==activeCardId(d),x=old?m.values:d.api;
   return `<div class="card-type">连接细节</div><div class="formfield"><label for="url${m.id}">API 地址</label><textarea class="setting-text" rows="1" wrap="soft" id="url${m.id}" data-card="${m.id}" data-key="url" autocapitalize="off" spellcheck="false" autocomplete="off">${esc(x.url)}</textarea></div>
 <div class="formfield"><label for="protocol${m.id}">协议格式</label><select id="protocol${m.id}" data-card="${m.id}" data-key="protocol">${['gemini','openai','ark','anthropic'].map(protocol=>`<option value="${protocol}" ${x.protocol===protocol?'selected':''}>${esc(protocolLabel(protocol))}</option>`).join('')}</select></div>
+<div class="formfield"><label for="responseMode${m.id}">响应模式</label><select id="responseMode${m.id}" data-card="${m.id}" data-key="responseMode"><option value="stream" ${x.responseMode!=='json'?'selected':''}>流式 SSE（默认）</option><option value="json" ${x.responseMode==='json'?'selected':''}>非流式 JSON（兼容降级）</option></select></div>
 <div class="api-security"><span id="api-trust${m.id}">${old?'未保留历史密钥':apiTrustText(x)}</span></div><p class="model-note">修改地址或协议后，请返回设置重新填写密钥。填写不会发送请求；发送和拉取模型时，内容会提交到配置地址。实际支持与 CORS 取决于服务商。</p>
 <button class="chip" data-action="open-settings-card" data-id="${m.id}" data-kind="api">返回设置</button>`;
 }
