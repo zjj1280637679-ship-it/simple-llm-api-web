@@ -5,7 +5,7 @@
 | 层 | 字段与语义 |
 | --- | --- |
 | 指针 | `current.json` 的 `graph` / `guide` 是相对 knowledge 目录的路径；绑定 snapshotId、sourceCommit、projectVersion、knowledgeVersion |
-| 快照身份 | `snapshotId`、`createdAt`（带时区）、`source.repository/ref/commit/tree/projectVersion`；commit/tree 才是冻结身份，ref 只表示采集来源 |
+| 快照身份 | 可选 `baseGraph`（继承指定基线快照未变节点与关系并按文件节点同步 `gitBlobSha`）、`snapshotId`、`createdAt`（带时区）、`source.repository/ref/commit/tree/projectVersion`；commit/tree 才是冻结身份，ref 只表示采集来源 |
 | 节点 | `id/kind/label/status/refs`；文件另有 `path/bytes/gitBlobSha/sha256`；模块包含 module、host、gates、conditions、tests、limits |
 | 关系 | `id/source/relation/target/refs`，必要时另有 basis、scope、value；source/target 必须存在 |
 | 来源 | `refs[].path/gitBlobSha` 指向冻结清单中的源文件；可附 1 起始行号 `line` 和逐字 `anchor`。无行号表示整文件或结构化记录 |

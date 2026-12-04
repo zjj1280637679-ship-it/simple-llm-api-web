@@ -1,11 +1,11 @@
 {
   "toolVersion": "1.0.1",
   "hostVersion": "1.0.1",
-  "startedAt": "2026-11-14T22:26:30.185Z",
-  "finishedAt": "2026-11-14T22:26:33.425Z",
-  "runtime": "v24.22.2",
-  "snapshotId": "v0.9.0-5d16d1ee174a",
-  "sourceCommit": "5d16d1ee174a63739be16aea4d6d41b056c57a10",
+  "startedAt": "2026-12-04T22:45:01.619Z",
+  "finishedAt": "2026-12-04T22:45:03.230Z",
+  "runtime": "v18.20.4",
+  "snapshotId": "v0.9.0-18814e749f3c",
+  "sourceCommit": "18814e749f3cca9523e2a235713603f37553a567",
   "status": "PASS",
   "observed": {
     "cleanCopy": "MATCH",
@@ -20,11 +20,11 @@
     "unknownNodeRejected": true
   },
   "hashes": {
-    "knowledge/lib.mjs": "2d5794c6336344436a320e8ec688e1f1f8dfce7ed75c97a180da8f4fa2cc0596",
+    "knowledge/lib.mjs": "127aa51be6f13724c5a833743f6950fae1a0d7b8d9242899c5a4080aae6f42bc",
     "knowledge/check.mjs": "d6adf601dacde89a1f078833398e141a7a1606090e129b951f24d35e25485ca1",
     "knowledge/query.mjs": "080c2ea7b893bf21cf859debe40fa5511ed1858d1af5ed466a298867ac74d685",
     "knowledge/verify.mjs": "c7e09570b3128b7cc38baf32146dbb976e87df787619440f437d219f3a1f9b56",
-    "knowledge/snapshots/v0.9.0-5d16d1ee174a/graph.json": "6f5589e1a3a46cba16510646a360ef293812a505f27b39b60cc3c8a5c731e3b0"
+    "knowledge/snapshots/v0.9.0-18814e749f3c/graph.json": "50e751c7ea19dff8ab4168b463ae5d9eaf9c45c4163370323689e744c3e9172b"
   },
   "scope": "Offline disposable-copy host. Checks navigation and structural/file-drift detection; no proof of complete semantic knowledge, original test truth or provider availability."
 }
