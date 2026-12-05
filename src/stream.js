@@ -70,9 +70,11 @@ export async function collectTextStream(response, {protocol, signal, onDelta, on
   await readSSE(response, {signal,error,onPhase,onEvent(data,event) {
     if (event === 'error') throw error('STREAM_ERROR','供应商在流中返回错误；部分回复未完成。');
     if (data.trim() === '[DONE]') { ended = true; return false; }
+    if (!data.trim()) return;
     let json;
     try { json = JSON.parse(data); } catch { throw error('STREAM_FORMAT','供应商返回了无效的流式 JSON。'); }
-    if (!json || typeof json !== 'object' || json.error) throw error('STREAM_ERROR','供应商在流中返回错误；部分回复未完成。');
+    if (json === null) return;
+    if (typeof json !== 'object' || json.error) throw error('STREAM_ERROR','供应商在流中返回错误；部分回复未完成。');
     for (const key of (gemini ? ['modelVersion','responseId','createTime'] : ['id','model','created','object','system_fingerprint','service_tier'])) {
       if (json[key] !== undefined) metadata[key] = json[key];
     }

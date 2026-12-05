@@ -42,7 +42,7 @@ import {identifyProvider} from './provider-identity.js';
 /** Composition root. The host supplies DOM/storage/transport; callers await ready and dispose once. */
 export function createWorkbench({document=globalThis.document,window=globalThis.window,services={},clock=globalThis}={}) {
 const scope=createScope();
-const {setTimeout,clearTimeout,setInterval,clearInterval,requestAnimationFrame}=clock;
+const {setTimeout,clearTimeout,setInterval,clearInterval,requestAnimationFrame,cancelAnimationFrame}=clock;
 const getComputedStyle=window.getComputedStyle?.bind(window) || globalThis.getComputedStyle;
 const ResizeObserver=window.ResizeObserver || globalThis.ResizeObserver;
 const navigator=window.navigator || globalThis.navigator;
@@ -68,7 +68,7 @@ const providers = [
   { name: '千问 · 百炼官方（新加坡）', protocol: 'openai', url: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1' }
 ];
 const makePage = type => ({
-  api: { protocol: 'gemini', url: providers[0].url, key: '', model: type === 'image' ? IMAGE_MODEL : DEFAULT_TEXT_MODEL, supplier: 'Google Gemini', trustedTarget: '' },
+  api: { protocol: 'gemini', url: providers[0].url, key: '', model: type === 'image' ? IMAGE_MODEL : DEFAULT_TEXT_MODEL, supplier: 'Google Gemini', trustedTarget: '', responseMode: 'stream' },
   model: { output: '', temperature: '', topP: '', inputs: ['text','image','pdf','audio','video'] }, draft: '', attachments: [], attachmentReading: false, attachmentError: '', pendingTextId: null,
   aspectRatio: '1:1', imageSize: '1K', messages: [], history: [], busy: false,
   controller: null, lastUsage: null, lastMetrics: null
@@ -322,6 +322,7 @@ ${historyMarkup({entries:book.list(historyQuery),activeId:book.activeId,query:hi
   renderNetworkLogs(app.querySelector('#network-logs'));
   recordScrollDiagnostic('render-dom-replaced');
   mountFloatingMenu();
+  setStorageStatus(storageState);
   syncFloatingNavigation();
 }
 
@@ -387,7 +388,7 @@ function render(scrollEnd = false) {
   const imageMoreOpen=Boolean(app.querySelector('.image-more-ratios')?.open);
   if (page === 'logs') { renderLogsPage(); restoreViewPosition(scrollEnd); restoreControlFocus(focusIdentity); return; }
   if (page === 'video') {
-    app.innerHTML=video.markup(tabsMarkup(page));video.mount(app);
+    app.innerHTML=video.markup(tabsMarkup(page));video.mount(app);setStorageStatus(storageState);
     syncFloatingNavigation();restoreViewPosition(scrollEnd);restoreControlFocus(focusIdentity);return;
   }
   const d = get();
@@ -410,6 +411,7 @@ function render(scrollEnd = false) {
   const imageMore=app.querySelector('.image-more-ratios');if(imageMore)imageMore.open=imageMoreOpen;
   recordScrollDiagnostic('render-dom-replaced');
   mountFloatingMenu();
+  setStorageStatus(storageState);
   syncFloatingNavigation();
   positionFloatingMenu();
   restoreViewPosition(scrollEnd);
@@ -417,7 +419,8 @@ function render(scrollEnd = false) {
   if(d.busy)paintLoading(d);
 }
 // Update only the active reply node: do not rebuild composer or displace readers.
-const paintStream=createStreamPainter({app,get,saveLocal,recordScrollDiagnostic,render,messageMarkup,isDisposed:()=>scope.disposed});
+const paintStream=createStreamPainter({app,get,saveLocal,recordScrollDiagnostic,render,messageMarkup,isDisposed:()=>scope.disposed,requestAnimationFrame:requestAnimationFrame?.bind(clock),cancelAnimationFrame:cancelAnimationFrame?.bind(clock),document});
+scope.own(()=>paintStream.dispose());
 const loading = createRequestLifecycle({app,get,esc,clock});
 const {loadingMarkup,paintLoading,requestPhase,beginLoading,requestError}=loading;
 scope.own(()=>loading.dispose());
@@ -534,19 +537,20 @@ async function send() {
       outcome=requestOutcome({kind:'image',receipt});
       d.lastUsage = result.usage; d.lastMetrics = replyMetricsSnapshot(result.usage);
     } else {
+      const streamEnabled = config.responseMode !== 'json';
       const result = await runConversation({
         config, imageConfig, imageSettings:{...book.owner(d).data.image.model}, messages: [...d.history, { role: 'user', content: text, attachments }], settings: { ...d.model }, signal: d.controller.signal,
         onPhase:phase=>requestPhase(d,phase),
-        onDelta: (delta, {round}) => {
+        onDelta: streamEnabled ? (delta, {round}) => {
           if (!delta) return;
           const reply = streamingReply(round);
           reply.text += delta; paintStream(d,reply);
-        },
-        onReasoningDelta: (delta, {round}) => {
+        } : undefined,
+        onReasoningDelta: streamEnabled ? (delta, {round}) => {
           if (!delta) return;
           const reply = streamingReply(round);
           reply.reasoningText += delta; paintStream(d,reply);
-        },
+        } : undefined,
         onResponse: (response, {round}) => {
           const reply = streamedReplies.get(round);
           if (reply) { reply.streaming = false; reply.metrics = response.metrics; paintStream(d,reply); }
@@ -721,6 +725,7 @@ function applyCardField(d,card,t) {
   const id=card.id,key=t.dataset.key;
   if (['api','connection'].includes(card.kind)) {
     if(key==='protocol'&&!['gemini','openai','ark','anthropic'].includes(t.value))return {ok:false,reason:'invalid-protocol'};
+    if(key==='responseMode'&&!['stream','json'].includes(t.value))return {ok:false,reason:'invalid-response-mode'};
     const changed = d.api[key] !== t.value;
     if(changed&&['key','url','protocol','model'].includes(key))delete d.api.modelMetadata;
     if(changed&&['key','url','protocol'].includes(key))card.models=[];
@@ -802,7 +807,8 @@ listen(document, 'keydown', e => {
   }
   if (e.key === 'Escape' && (plusOpen || sizeOpen)) { e.preventDefault(); dismissFloatingMenu(true); }
   else if (e.key === 'Escape' && subMenu) { e.preventDefault(); dismissFloatingMenu(true); }
-  if (e.target.id === 'draft' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); }
+  const coarsePointer = Boolean(window.matchMedia?.('(pointer: coarse)')?.matches);
+  if (e.target.id === 'draft' && e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229 && !coarsePointer) { e.preventDefault(); send(); }
 });
 scope.own(subscribeNetworkLogs(() => {
   if (page === 'logs') renderNetworkLogs(app.querySelector('#network-logs'));
@@ -896,7 +902,9 @@ function setStorageStatus(state) {
   const warning=['credential-collision','saved-journal-error','journal-error','error','size-limit','conflict','blocked','schema','unavailable'].includes(state);
   const show=warning||localRestored;
   let notice=document.getElementById('local-save-notice');
-  if(show&&!notice){notice=document.createElement('button');notice.id='local-save-notice';notice.className='local-save-notice';notice.setAttribute('role','status');notice.onclick=openStoragePanel;document.body.append(notice);}
+  const host=app?.querySelector?.('.composer-area')||document.body;
+  if(show&&!notice){notice=document.createElement('button');notice.id='local-save-notice';notice.className='local-save-notice';notice.setAttribute('role','status');notice.onclick=openStoragePanel;}
+  if(notice&&host&&notice.parentNode!==host)host.append(notice);
   if(notice){notice.hidden=!show;notice.textContent=warning?storageLabels[state]:'已恢复本机内容；API Key 请重新填写（点击查看）';}
   const status=document.getElementById('local-storage-status');if(status)status.textContent=storageLabels[state]||state;
 }
@@ -945,7 +953,7 @@ function openStoragePanel() {
 }
 
 listen(app, 'scroll',()=>{if(storage.hydrated)saveLocal();},{passive:true});
-listen(document, 'visibilitychange',()=>{if(document.visibilityState==='hidden')saveLocal(true);});
+listen(document, 'visibilitychange',()=>{if(document.visibilityState==='hidden')saveLocal(true); else paintStream.flush?.();});
 listen(window, 'pagehide',()=>saveLocal(true));
 
 scope.own(()=>{localSecrets.clear();if(window.llmWorkbench===pageSession)delete window.llmWorkbench;});

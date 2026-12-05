@@ -10,7 +10,7 @@ import {isLiveCard} from './interaction-cards.js';
 export const SCHEMA_VERSION = 2;
 export const MAX_SNAPSHOT_BYTES = 48 * 1024 * 1024;
 const pick = (value, keys) => Object.fromEntries(keys.filter(k => value?.[k] !== undefined).map(k => [k, value[k]]));
-const apiKeys = ['protocol','url','model','supplier'];
+const apiKeys = ['protocol','url','model','supplier','responseMode'];
 const modelKeys = ['output','temperature','topP','inputs','reasoning','reasoningFamily','reasoningMode','reasoningBudget',...GEMINI_FIELDS,...IMAGE_PREFERENCES];
 const messageKeys = ['id','type','kind','text','prompt','aspectRatio','imageSize','fromTool','imageSettings','attachments','images','incomplete','metrics','reasoningText','reasoningOpen'];
 const forbidden = /^(apiKey|api_key|authorization|trustedTarget|controller|diagnostics|__proto__|constructor|prototype)$/i;
@@ -39,6 +39,7 @@ function copySnapshot(value) {
 }
 function safeApi(api) {
   const out = pick(api,apiKeys);
+  if (out.responseMode !== undefined && !['stream','json'].includes(out.responseMode)) delete out.responseMode;
   try { const u = new URL(out.url); if (u.username || u.password || u.search || u.hash || u.protocol !== 'https:') out.url = ''; } catch { out.url = ''; }
   return out;
 }

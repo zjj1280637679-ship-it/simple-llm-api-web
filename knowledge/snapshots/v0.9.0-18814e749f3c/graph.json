@@ -1,0 +1,1165 @@
+{
+  "schemaVersion": "1.0.0",
+  "baseGraph": "snapshots/v0.9.0-5a0d7da300f5/graph.json",
+  "snapshotId": "v0.9.0-18814e749f3c",
+  "knowledgeVersion": "1.8.6",
+  "createdAt": "2026-12-04T22:42:00.000Z",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "repository": "zjj1280637679-ship-it/simple-llm-api-web",
+    "ref": "refs/heads/codex/p0-stream-ime-raf",
+    "commit": "18814e749f3cca9523e2a235713603f37553a567",
+    "tree": "32edadcb0580b7f935546d701bd23675a38bd80f",
+    "projectVersion": "0.9.0",
+    "filesMatched": 313,
+    "inventoryComplete": false,
+    "inventoryScope": "All project files excluding AGENTS.md and knowledge/** publication overlay"
+  },
+  "readingRoutes": [
+    {
+      "id": "model",
+      "label": "目标与评价模型",
+      "read": [
+        "design/DEVELOPMENT_MODEL.md",
+        "design/DECISIONS.md",
+        "design/REQUIREMENTS.md",
+        "design/INTERACTION_EFFECTS.md",
+        "design/GEMINI_ADAPTATION.md",
+        "design/IMAGE_ADAPTATION.md"
+      ],
+      "inspect": [],
+      "verify": [
+        "development/models/interaction-effects-model.mjs"
+      ]
+    },
+    {
+      "id": "ownership",
+      "label": "模块和状态归属",
+      "read": [
+        "docs/WORKBENCH_MODULES.md",
+        "module-library/README.md",
+        "module-library/catalog.json",
+        "docs/contracts/README.md"
+      ],
+      "inspect": [
+        "src/workbench.js",
+        "src/lifecycle.js",
+        "src/request-lifecycle.js",
+        "src/workspace-storage.js",
+        "src/video-workspace.js"
+      ],
+      "verify": [
+        "tests/owned-effects.test.js",
+        "tests/development-hosts.test.js"
+      ]
+    },
+    {
+      "id": "transport",
+      "label": "地址、协议与凭据",
+      "read": [
+        "docs/provider-formats.md",
+        "docs/provider-presets.md",
+        "docs/api-auto-apply.md",
+        "docs/credentials.md",
+        "docs/ark-api.md",
+        "docs/anthropic-messages.md",
+        "docs/VIDEO_API.md"
+      ],
+      "inspect": [
+        "src/core.js",
+        "src/provider-identity.js",
+        "src/error-diagnostic.js",
+        "src/transport-evidence.js",
+        "src/logs.js",
+        "src/video-api.js"
+      ],
+      "verify": [
+        "tests/credential-transport.test.js",
+        "tests/provider-identity.test.js",
+        "tests/response-evidence.test.js",
+        "tests/qwen-official.test.js"
+      ]
+    },
+    {
+      "id": "conversation",
+      "label": "文本、流与工具循环",
+      "read": [
+        "docs/STREAMING.md",
+        "WEB_SESSION.md"
+      ],
+      "inspect": [
+        "src/agent.js",
+        "src/core.js",
+        "src/stream.js",
+        "src/session.js",
+        "src/session-webmcp.js",
+        "cli/web-cli.mjs",
+        "cli/cli-mcp-transport.mjs"
+      ],
+      "verify": [
+        "tests/agent.test.js",
+        "tests/stream.test.js",
+        "tests/session.test.js",
+        "tests/mcp-transport.test.js",
+        "tests/p0-side-arc.test.js"
+      ]
+    },
+    {
+      "id": "reasoning",
+      "label": "思考模板与来源",
+      "read": [
+        "docs/REASONING_TEMPLATES.md",
+        "docs/PROVIDER_REASONING.md",
+        "docs/REASONING_MODEL_EVIDENCE.md",
+        "docs/evidence/source-claims.json",
+        "docs/GEMINI_ADAPTATION.md"
+      ],
+      "inspect": [
+        "src/reasoning.js",
+        "src/provider-identity.js",
+        "src/gemini-capabilities.js",
+        "src/gemini-request.js"
+      ],
+      "verify": [
+        "tests/reasoning.test.js",
+        "tests/provider-reasoning.test.js",
+        "tests/public-thinking.test.js",
+        "tests/gemini-adaptation.test.js"
+      ]
+    },
+    {
+      "id": "image",
+      "label": "图片输入参数与交付",
+      "read": [
+        "docs/ark-api.md",
+        "docs/attachments.md",
+        "docs/WORKBENCH_MODULES.md",
+        "design/INTERACTION_EFFECTS.md",
+        "design/IMAGE_ADAPTATION.md",
+        "docs/IMAGE_ADAPTATION.md",
+        "docs/reviews/2026-11-04-image-adaptation.md"
+      ],
+      "inspect": [
+        "src/image-capabilities.js",
+        "src/core.js",
+        "src/image-delivery.js",
+        "src/agent.js",
+        "cli/cli.mjs",
+        "src/image-options-markup.js",
+        "src/settings-markup.js",
+        "src/workbench.js"
+      ],
+      "verify": [
+        "tests/image-capabilities.test.js",
+        "tests/owned-effects.test.js",
+        "tests/cli.test.js",
+        "development/hosts/image-options-markup.mjs",
+        "development/models/interaction-effects-model.mjs",
+        "tests/image-adaptation.test.js",
+        "tests/app-controls.test.js",
+        "tests/history-snapshots.test.js",
+        "development/models/image-adaptation-model.mjs"
+      ]
+    },
+    {
+      "id": "storage",
+      "label": "保存、保真与恢复",
+      "read": [
+        "docs/LOCAL_PERSISTENCE.md",
+        "docs/contracts/native-json.json"
+      ],
+      "inspect": [
+        "src/persistence.js",
+        "src/native-json.js",
+        "src/workspace-storage.js",
+        "src/workbench.js",
+        "src/video-workspace.js"
+      ],
+      "verify": [
+        "tests/persistence.test.js",
+        "tests/persistence-store.test.js",
+        "tests/persistence-journal.test.js",
+        "tests/native-json.test.js"
+      ]
+    },
+    {
+      "id": "attachments",
+      "label": "附件与模态",
+      "read": [
+        "docs/attachments.md"
+      ],
+      "inspect": [
+        "src/attachments.js",
+        "src/core.js"
+      ],
+      "verify": [
+        "tests/attachments.test.js"
+      ]
+    },
+    {
+      "id": "metrics",
+      "label": "用量与结果语义",
+      "read": [
+        "docs/USAGE_METRICS.md",
+        "docs/DEEPSEEK_CACHE.md",
+        "docs/GEMINI_CACHE_ZERO.md",
+        "docs/loading-status.md"
+      ],
+      "inspect": [
+        "src/usage.js",
+        "src/stream-painter.js",
+        "src/request-lifecycle.js"
+      ],
+      "verify": [
+        "tests/usage.test.js",
+        "tests/reply-metrics.test.js",
+        "tests/deepseek-cache.test.js",
+        "tests/loading-status.test.js"
+      ]
+    },
+    {
+      "id": "layout",
+      "label": "布局、焦点、滚动和诊断",
+      "read": [
+        "docs/floating-navigation.md",
+        "docs/floating-composer.md",
+        "docs/floating-menus.md",
+        "docs/responsive-reflow.md",
+        "docs/settings-text-wrap.md",
+        "docs/mobile-view-state.md",
+        "docs/mobile-send-scroll.md",
+        "docs/mobile-focus-intent.md",
+        "docs/scroll-diagnostics.md",
+        "docs/safari-gray-canvas.md",
+        "design/INTERACTION_EFFECTS.md"
+      ],
+      "inspect": [
+        "src/canvas-geometry.js",
+        "src/view-position.js",
+        "src/clipboard-report.js",
+        "src/styles.css",
+        "src/history-markup.js",
+        "src/workbench.js",
+        "src/video-workspace.css"
+      ],
+      "verify": [
+        "tests/focus-intent.test.js",
+        "tests/view-position.test.js",
+        "tests/floating-menu.test.js",
+        "tests/scroll-diagnostics.test.js",
+        "tests/reflow.test.js",
+        "tests/app-controls.test.js"
+      ]
+    },
+    {
+      "id": "catalog",
+      "label": "供应商资料与历史选型",
+      "read": [
+        "docs/ark-model-catalog.md",
+        "docs/ark-model-catalog.json",
+        "docs/evidence/source-claims.json"
+      ],
+      "inspect": [
+        "src/image-capabilities.js",
+        "src/reasoning.js"
+      ],
+      "verify": [
+        "tests/image-capabilities.test.js",
+        "tests/provider-reasoning.test.js"
+      ]
+    },
+    {
+      "id": "validation",
+      "label": "验证、审查与发布",
+      "read": [
+        "VALIDATION.md",
+        "docs/reviews/2026-10-30.md",
+        "docs/reviews/2026-10-30-update.md",
+        "docs/reviews/2026-10-30-browser.md",
+        "docs/evidence/2026-10-29-initial-validation.md",
+        "docs/reviews/2026-11-04-interaction-effects.md",
+        "docs/reviews/2026-11-04-gemini-adaptation.md",
+        "docs/reviews/2026-11-04-image-adaptation.md",
+        "docs/releases/v0.8.0.md",
+        "docs/releases/v0.9.0.md"
+      ],
+      "inspect": [
+        "scripts/build.mjs",
+        "scripts/review-evidence.mjs",
+        "scripts/run-hosts.mjs",
+        ".github/workflows/pages.yml",
+        ".github/workflows/review.yml"
+      ],
+      "verify": [
+        "tests/build.test.js",
+        "tests/development-hosts.test.js",
+        "development/models/interaction-effects-model.mjs",
+        "development/models/gemini-adaptation-model.mjs",
+        "development/models/image-adaptation-model.mjs",
+        "tests/video-api.test.js",
+        "tests/video-workspace.test.js"
+      ]
+    },
+    {
+      "id": "judgments",
+      "label": "认识论判断链与有限模型",
+      "read": [
+        "design/EPISTEMIC_DESIGN.md",
+        "development/models/README.md",
+        "docs/reviews/2026-10-30-epistemic.md"
+      ],
+      "inspect": [
+        "src/api-target.js",
+        "src/request-transport.js",
+        "src/app-error.js",
+        "src/completion-evidence.js",
+        "src/completion-policy.js",
+        "src/image-evidence.js",
+        "src/request-outcome.js",
+        "src/core.js"
+      ],
+      "verify": [
+        "tests/epistemic-boundaries.test.js",
+        "tests/app-controls.test.js",
+        "tests/response-evidence.test.js"
+      ]
+    },
+    {
+      "id": "cards",
+      "label": "交互卡：位置、类型、动作与保存",
+      "read": [
+        "docs/INTERACTION_CARDS.md",
+        "docs/README.md",
+        "docs/reviews/2026-10-30-cards.md",
+        "design/INTERACTION_EFFECTS.md",
+        "docs/GEMINI_ADAPTATION.md"
+      ],
+      "inspect": [
+        "src/interaction-cards.js",
+        "src/card-types.js",
+        "src/card-markup.js",
+        "src/card-confirmations.js",
+        "src/workbench-cards.js",
+        "src/workbench.js",
+        "src/persistence.js",
+        "src/core.js",
+        "src/settings-markup.js",
+        "src/gemini-settings-markup.js"
+      ],
+      "verify": [
+        "tests/interaction-cards.test.js",
+        "tests/app-controls.test.js",
+        "tests/persistence.test.js",
+        "development/models/card-position-model.mjs",
+        "tests/history-snapshots.test.js"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "label": "主线、实验连接与实网验收",
+      "read": [
+        "docs/LIVE_ACCEPTANCE.md",
+        "docs/EXPERIMENTAL.md",
+        "docs/reviews/2026-10-30-entry-acceptance.md",
+        "docs/VIDEO_API.md",
+        "docs/reviews/2026-11-15-video-browser.md",
+        "docs/reviews/2026-11-15-bf16-browser.md"
+      ],
+      "inspect": [
+        "qa/text-stream-live.mjs",
+        "src/core.js",
+        "src/request-transport.js",
+        "src/stream.js"
+      ],
+      "verify": [
+        "qa/verify-text-stream-live.mjs",
+        "docs/evidence/text-acceptance-host-0.1.0.txt"
+      ]
+    },
+    {
+      "id": "history",
+      "label": "设置层级、历史会话与数据工具",
+      "read": [
+        "docs/SETTINGS_HISTORY.md",
+        "docs/reviews/2026-10-30-settings-history.md",
+        "design/INTERACTION_EFFECTS.md",
+        "docs/reviews/2026-11-04-interaction-effects.md"
+      ],
+      "inspect": [
+        "src/conversation-book.js",
+        "src/conversation-archive.js",
+        "src/settings-navigation.js",
+        "src/settings-markup.js",
+        "src/history-markup.js",
+        "src/workbench.js"
+      ],
+      "verify": [
+        "tests/conversations.test.js",
+        "tests/app-controls.test.js",
+        "tests/persistence-store.test.js",
+        "tests/history-snapshots.test.js"
+      ]
+    },
+    {
+      "id": "gemini",
+      "label": "Gemini 能力适配与专属参数",
+      "read": [
+        "design/GEMINI_ADAPTATION.md",
+        "docs/GEMINI_ADAPTATION.md",
+        "docs/reviews/2026-11-04-gemini-adaptation.md",
+        "docs/IMAGE_ADAPTATION.md"
+      ],
+      "inspect": [
+        "src/gemini-capabilities.js",
+        "src/gemini-request.js",
+        "src/gemini-settings-markup.js",
+        "src/core.js",
+        "src/workbench.js",
+        "src/image-capabilities.js",
+        "src/image-options-markup.js"
+      ],
+      "verify": [
+        "tests/gemini-adaptation.test.js",
+        "tests/app-controls.test.js",
+        "tests/history-snapshots.test.js",
+        "development/models/gemini-adaptation-model.mjs",
+        "tests/image-adaptation.test.js"
+      ]
+    },
+    {
+      "id": "video",
+      "label": "自建视频：BF16 加速、素材、任务队列与产物",
+      "read": [
+        "docs/VIDEO_API.md",
+        "docs/releases/v0.9.0.md",
+        "docs/contracts/video-api.json",
+        "docs/contracts/video-workspace.json",
+        "docs/H3_QUEUE.md"
+      ],
+      "inspect": [
+        "src/video-workspace.js",
+        "src/video-api.js",
+        "src/video-workspace.css",
+        "src/workbench.js",
+        "h3-queue/index.html",
+        "h3-queue/app.js",
+        "h3-queue/api.js",
+        "h3-queue/style.css",
+        "h3-relay/index.html"
+      ],
+      "verify": [
+        "tests/video-api.test.js",
+        "tests/video-workspace.test.js",
+        "tests/development-hosts.test.js",
+        "tests/h3-queue-api.test.js",
+        "tests/h3-relay.test.js"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "flow:startup",
+      "kind": "flow",
+      "label": "启动、恢复与释放",
+      "status": "source-derived",
+      "refs": [
+        {
+          "path": "src/app.js",
+          "gitBlobSha": "811280559a1810c002bb1bac7e417dfca5525cc6",
+          "line": 4,
+          "anchor": "const workbench"
+        },
+        {
+          "path": "src/workbench.js",
+          "gitBlobSha": "354b3711e62a3f6eef74e4e3cf317c544887c4ff",
+          "line": 884,
+          "anchor": "const ready="
+        },
+        {
+          "path": "src/workspace-storage.js",
+          "gitBlobSha": "d43641cb3d002892bb7a184f3d35e4afedd49789",
+          "line": 11,
+          "anchor": "async function initialize"
+        },
+        {
+          "path": "src/session-webmcp.js",
+          "gitBlobSha": "942dc8545abfb3adc4e2dd43676a72eef129be73",
+          "line": 48,
+          "anchor": "export async function registerPageSessionTools"
+        },
+        {
+          "path": "src/lifecycle.js",
+          "gitBlobSha": "05bc9a94c7a0cddbb5c4f4cd134fcbbe33c5473c",
+          "line": 7,
+          "anchor": "export function createScope"
+        }
+      ],
+      "steps": [
+        "创建工作区组合及资源所有者",
+        "等待持久化水合，完成后开放页面会话",
+        "条件支持时注册 WebMCP 并渲染",
+        "dispose 使会话失活、终止/释放所属资源"
+      ],
+      "limit": "异步销毁/晚到回调由各所有者处理；不是任意多实例隔离保证。"
+    },
+    {
+      "id": "flow:text",
+      "kind": "flow",
+      "label": "文本流与可选图片工具",
+      "status": "source-derived",
+      "refs": [
+        {
+          "path": "src/workbench.js",
+          "gitBlobSha": "354b3711e62a3f6eef74e4e3cf317c544887c4ff",
+          "line": 496,
+          "anchor": "async function send"
+        },
+        {
+          "path": "src/agent.js",
+          "gitBlobSha": "39fe425b05f8f9e0fd140f25d9281543ff0a2de6",
+          "line": 53,
+          "anchor": "export async function runConversation"
+        },
+        {
+          "path": "src/core.js",
+          "gitBlobSha": "a50b8443ff446a8bcd611ad13427663066f8de48",
+          "line": 120,
+          "anchor": "export async function generateText"
+        },
+        {
+          "path": "src/stream.js",
+          "gitBlobSha": "04bff764741d4fc253b14ff0aa6aaffc55b7686b",
+          "line": 64,
+          "anchor": "export async function collectTextStream"
+        },
+        {
+          "path": "src/stream-painter.js",
+          "gitBlobSha": "803faf07393425a1795f7da51ed02e4eb6c97879",
+          "line": 9,
+          "anchor": "export function createStreamPainter"
+        }
+      ],
+      "steps": [
+        "读取当前配置、附件、工作区，构建本次调用快照",
+        "agent 请求文本；core 选择协议/传输，stream 解析",
+        "结束标记由 completion-evidence 解释，再由 completion-policy 决定当前入口接纳",
+        "正文/公开思考增量进入当前视图，结束信息与原生上下文返回",
+        "可选 image_generate 经历史确认卡回应后调用 dispatcher；检查点保留已完成操作"
+      ],
+      "limit": "completion、发送控制流状态、内容语法、用户目标分别判断；无自动网络重试。"
+    },
+    {
+      "id": "flow:image",
+      "kind": "flow",
+      "label": "图片候选到工作区",
+      "status": "source-derived",
+      "refs": [
+        {
+          "path": "src/core.js",
+          "gitBlobSha": "a50b8443ff446a8bcd611ad13427663066f8de48",
+          "line": 215,
+          "anchor": "export async function generateImage"
+        },
+        {
+          "path": "src/image-delivery.js",
+          "gitBlobSha": "0c63a9f11a5bb79222a57bef4f089181a4cb05e1",
+          "line": 24,
+          "anchor": "export function createImageDelivery"
+        },
+        {
+          "path": "src/workbench.js",
+          "gitBlobSha": "354b3711e62a3f6eef74e4e3cf317c544887c4ff",
+          "line": 459,
+          "anchor": "async function appendImages"
+        },
+        {
+          "path": "src/agent.js",
+          "gitBlobSha": "39fe425b05f8f9e0fd140f25d9281543ff0a2de6",
+          "line": 130,
+          "anchor": "receipt?.stage==='stored'"
+        },
+        {
+          "path": "src/image-options-markup.js",
+          "gitBlobSha": "871b75ce76b30ba2997e34091594106e329ba224"
+        },
+        {
+          "path": "src/image-capabilities.js",
+          "gitBlobSha": "fd8db5dc6832fa53ed4d43f5b02cf24d66b1f5e4"
+        },
+        {
+          "path": "design/IMAGE_ADAPTATION.md",
+          "gitBlobSha": "a3e81f0b629f703d08c2368d31737a64f3a45d29"
+        }
+      ],
+      "steps": [
+        "image-options-markup 以常用比例/更多比例和独立分辨率选择保留已登记预设组合",
+        "归一化参数；以历史末项确认卡批准本次图片调用",
+        "core 返回候选文件和签名信息",
+        "image-delivery 解码并观察像素；偏差仍可保留下载",
+        "appendImages 写入工作区并回传 stored；agent 更新工具摘要"
+      ],
+      "limit": "stored/delivered=workspace 不等于 IndexedDB 事务已提交、屏幕可见或目标满意。",
+      "summary": "图片页或对话工具读取独立图片配置和偏好，精确模型表收缩可操作范围；确认后投影 generateContent / Ark 请求；收到图片后独立解码、观测尺寸和交付。"
+    },
+    {
+      "id": "flow:storage",
+      "kind": "flow",
+      "label": "保存与刷新恢复",
+      "status": "source-derived",
+      "refs": [
+        {
+          "path": "src/workspace-storage.js",
+          "gitBlobSha": "d43641cb3d002892bb7a184f3d35e4afedd49789",
+          "line": 18,
+          "anchor": "function save"
+        },
+        {
+          "path": "src/persistence.js",
+          "gitBlobSha": "e5d44137c5eae6562db584e5a914d3c97b83334e",
+          "line": 68,
+          "anchor": "export function snapshotWorkspace"
+        },
+        {
+          "path": "src/persistence.js",
+          "gitBlobSha": "e5d44137c5eae6562db584e5a914d3c97b83334e",
+          "line": 173,
+          "anchor": "export function createLocalStore"
+        },
+        {
+          "path": "src/native-json.js",
+          "gitBlobSha": "6e17fc89ebd66e11518c0f9782c2c0e9c21f8a5f",
+          "line": 11,
+          "anchor": "export function copyNativeJSON"
+        },
+        {
+          "path": "src/conversation-archive.js",
+          "gitBlobSha": "205ac71c655acdba5fe5366bfacce9915de4d643"
+        }
+      ],
+      "steps": [
+        "捕获所有会话的独立工作区快照，排除凭据",
+        "集合编解码兼容旧 schema 1/2，升级为一个会话",
+        "即时草稿带会话 ID；版本接纳由原 journal 实现处理",
+        "IndexedDB 提交检查共享 revision，不跨窗口合并",
+        "恢复当前会话和视图；中断请求只记录、不重发"
+      ],
+      "limit": "schema=2，迁移 schema 1；普通 apiKey 业务键不是自动删键理由；备份仍可能含私人内容。"
+    },
+    {
+      "id": "flow:session",
+      "kind": "flow",
+      "label": "实验性外部工具控制当前页面",
+      "status": "source-derived",
+      "refs": [
+        {
+          "path": "cli/web-cli.mjs",
+          "gitBlobSha": "e96415ed333242c5d4c28f1c609bf241c2f8dcf1",
+          "line": 21,
+          "anchor": "export async function main"
+        },
+        {
+          "path": "cli/cli-mcp-transport.mjs",
+          "gitBlobSha": "990c8b9edbd3dec2c8634252cd0be696f047e822",
+          "line": 60,
+          "anchor": "export async function executeMcpCommand"
+        },
+        {
+          "path": "src/session-webmcp.js",
+          "gitBlobSha": "942dc8545abfb3adc4e2dd43676a72eef129be73",
+          "line": 25,
+          "anchor": "export function pageSessionTools"
+        },
+        {
+          "path": "src/session.js",
+          "gitBlobSha": "bcd20a2e0191a2c79138df09d730496abba1ff74",
+          "line": 52,
+          "anchor": "export function createPageSession"
+        },
+        {
+          "path": "src/workbench.js",
+          "gitBlobSha": "354b3711e62a3f6eef74e4e3cf317c544887c4ff",
+          "line": 833,
+          "anchor": "const pageSession = createPageSession"
+        },
+        {
+          "path": "docs/EXPERIMENTAL.md",
+          "gitBlobSha": "8f66446cc920ab04ba24e1edddd576c0de80be99"
+        }
+      ],
+      "steps": [
+        "CLI 通过显式配置/授权的浏览器宿主定位目标页面",
+        "WebMCP 工具进入七个会话命令的验证与 handler",
+        "发送通过确认卡取得回应并核对前后页面/草稿/配置快照；重复或失效回应不发送",
+        "共用页面 send/cancel，不能把 transport 声明当用户同意",
+        "发送结果的 outcome 分别表达流程、协议、交付与未知目标"
+      ],
+      "limit": "已有部分页面工具观察和确认取消；长等待曾超时，CLI→真实浏览器→供应商→CLI 返回闭环待验收。"
+    },
+    {
+      "id": "file:development/evidence/review.json",
+      "kind": "file",
+      "label": "development/evidence/review.json",
+      "status": "snapshot-file",
+      "refs": [
+        {
+          "path": "development/evidence/review.json",
+          "gitBlobSha": "f3e671e203da0999700c60081950fe0b52e016e2"
+        }
+      ],
+      "path": "development/evidence/review.json",
+      "bytes": 26057,
+      "gitBlobSha": "f3e671e203da0999700c60081950fe0b52e016e2",
+      "sha256": "86f315df58cac3416e407d68a98cb219ff86da2141c14861a9bd7da5f7539870",
+      "category": "development"
+    },
+    {
+      "id": "file:index.html",
+      "kind": "file",
+      "label": "index.html",
+      "status": "snapshot-file",
+      "refs": [
+        {
+          "path": "index.html",
+          "gitBlobSha": "f8fc44cdd53718ba3b1977cb5313a38a1b389ccb"
+        }
+      ],
+      "path": "index.html",
+      "bytes": 848,
+      "gitBlobSha": "f8fc44cdd53718ba3b1977cb5313a38a1b389ccb",
+      "sha256": "8deaddbc8005d9a5b7be02893b55c5352d3d13fca8f52f697b74496ab8d13d5e",
+      "category": "root"
+    },
+    {
+      "id": "file:src/persistence.js",
+      "kind": "file",
+      "label": "src/persistence.js",
+      "status": "snapshot-file",
+      "refs": [
+        {
+          "path": "src/persistence.js",
+          "gitBlobSha": "e5d44137c5eae6562db584e5a914d3c97b83334e"
+        }
+      ],
+      "path": "src/persistence.js",
+      "bytes": 18194,
+      "gitBlobSha": "e5d44137c5eae6562db584e5a914d3c97b83334e",
+      "sha256": "478139273a3925a942e757830e0f307698818ddf5609247cfd965faa0a2c2d57",
+      "category": "src"
+    },
+    {
+      "id": "file:src/settings-markup.js",
+      "kind": "file",
+      "label": "src/settings-markup.js",
+      "status": "snapshot-file",
+      "refs": [
+        {
+          "path": "src/settings-markup.js",
+          "gitBlobSha": "36765df3556eb4e32004d47cc25e045c132cd41c"
+        }
+      ],
+      "path": "src/settings-markup.js",
+      "bytes": 13286,
+      "gitBlobSha": "36765df3556eb4e32004d47cc25e045c132cd41c",
+      "sha256": "744b060dea26d172d75163ff80e5c68a1320360fbafae0a817d3995e9fbb9f02",
+      "category": "src"
+    },
+    {
+      "id": "file:src/stream-painter.js",
+      "kind": "file",
+      "label": "src/stream-painter.js",
+      "status": "snapshot-file",
+      "refs": [
+        {
+          "path": "src/stream-painter.js",
+          "gitBlobSha": "803faf07393425a1795f7da51ed02e4eb6c97879"
+        }
+      ],
+      "path": "src/stream-painter.js",
+      "bytes": 3709,
+      "gitBlobSha": "803faf07393425a1795f7da51ed02e4eb6c97879",
+      "sha256": "93bbd70fa50d14613bc2dec8e7ce5c19efa13eebd45eb2e864fd2578d94ae37d",
+      "category": "src"
+    },
+    {
+      "id": "file:src/stream.js",
+      "kind": "file",
+      "label": "src/stream.js",
+      "status": "snapshot-file",
+      "refs": [
+        {
+          "path": "src/stream.js",
+          "gitBlobSha": "04bff764741d4fc253b14ff0aa6aaffc55b7686b"
+        }
+      ],
+      "path": "src/stream.js",
+      "bytes": 11963,
+      "gitBlobSha": "04bff764741d4fc253b14ff0aa6aaffc55b7686b",
+      "sha256": "d28d9239a7964012ec63d4ad8234269f94fcae47a2ae799eea4df40004c8ea28",
+      "category": "src"
+    },
+    {
+      "id": "file:src/styles.css",
+      "kind": "file",
+      "label": "src/styles.css",
+      "status": "snapshot-file",
+      "refs": [
+        {
+          "path": "src/styles.css",
+          "gitBlobSha": "a8640f8b7245a00aeb53cccfb459432fe74405e5"
+        }
+      ],
+      "path": "src/styles.css",
+      "bytes": 37132,
+      "gitBlobSha": "a8640f8b7245a00aeb53cccfb459432fe74405e5",
+      "sha256": "4e1a8ddfdb2bf7e61b53885d60d5ef613383b51009b9862505a3874691cb2695",
+      "category": "src"
+    },
+    {
+      "id": "file:src/video-workspace.js",
+      "kind": "file",
+      "label": "src/video-workspace.js",
+      "status": "snapshot-file",
+      "refs": [
+        {
+          "path": "src/video-workspace.js",
+          "gitBlobSha": "5fc119701cf6cfff3f9df851ab97cdc67433ab69"
+        }
+      ],
+      "path": "src/video-workspace.js",
+      "bytes": 48749,
+      "gitBlobSha": "5fc119701cf6cfff3f9df851ab97cdc67433ab69",
+      "sha256": "f239efee9bbc2563175eff9fbbf9455d806e94afdfdce9d5e08539eaf65502dc",
+      "category": "src"
+    },
+    {
+      "id": "file:src/workbench.js",
+      "kind": "file",
+      "label": "src/workbench.js",
+      "status": "snapshot-file",
+      "refs": [
+        {
+          "path": "src/workbench.js",
+          "gitBlobSha": "354b3711e62a3f6eef74e4e3cf317c544887c4ff"
+        }
+      ],
+      "path": "src/workbench.js",
+      "bytes": 70633,
+      "gitBlobSha": "354b3711e62a3f6eef74e4e3cf317c544887c4ff",
+      "sha256": "ade85545dcb8e9a572dfc6a4ca7a1864d9e8487317bebcccc1cb93649ac1aed2",
+      "category": "src"
+    },
+    {
+      "id": "file:tests/p0-side-arc.test.js",
+      "kind": "file",
+      "label": "tests/p0-side-arc.test.js",
+      "status": "snapshot-file",
+      "refs": [
+        {
+          "path": "tests/p0-side-arc.test.js",
+          "gitBlobSha": "f72c9b989879914938d4943fd3b8acb7175e5323"
+        }
+      ],
+      "path": "tests/p0-side-arc.test.js",
+      "bytes": 3850,
+      "gitBlobSha": "f72c9b989879914938d4943fd3b8acb7175e5323",
+      "sha256": "d41fb50fc7b2aaa532925faa3de16d1a730fd8113db87997586f0553777faf09",
+      "category": "tests"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:tests/p0-side-arc.test.js",
+      "relation": "references_import",
+      "target": "file:src/stream.js",
+      "refs": [
+        {
+          "path": "tests/p0-side-arc.test.js",
+          "gitBlobSha": "f72c9b989879914938d4943fd3b8acb7175e5323",
+          "line": 3,
+          "anchor": "from '../src/stream.js'"
+        }
+      ],
+      "specifier": "../src/stream.js",
+      "basis": "lexical-static-import-or-reexport",
+      "id": "e1431"
+    },
+    {
+      "source": "file:tests/p0-side-arc.test.js",
+      "relation": "references_import",
+      "target": "file:src/stream-painter.js",
+      "refs": [
+        {
+          "path": "tests/p0-side-arc.test.js",
+          "gitBlobSha": "f72c9b989879914938d4943fd3b8acb7175e5323",
+          "line": 4,
+          "anchor": "from '../src/stream-painter.js'"
+        }
+      ],
+      "specifier": "../src/stream-painter.js",
+      "basis": "lexical-static-import-or-reexport",
+      "id": "e1432"
+    },
+    {
+      "source": "file:tests/p0-side-arc.test.js",
+      "relation": "references_import",
+      "target": "file:src/core.js",
+      "refs": [
+        {
+          "path": "tests/p0-side-arc.test.js",
+          "gitBlobSha": "f72c9b989879914938d4943fd3b8acb7175e5323",
+          "line": 5,
+          "anchor": "from '../src/core.js'"
+        }
+      ],
+      "specifier": "../src/core.js",
+      "basis": "lexical-static-import-or-reexport",
+      "id": "e1433"
+    },
+    {
+      "source": "file:src/settings-markup.js",
+      "relation": "references_import",
+      "target": "file:src/provider-identity.js",
+      "refs": [
+        {
+          "path": "src/settings-markup.js",
+          "gitBlobSha": "36765df3556eb4e32004d47cc25e045c132cd41c",
+          "line": 11,
+          "anchor": "from './provider-identity.js'"
+        }
+      ],
+      "specifier": "./provider-identity.js",
+      "basis": "lexical-static-import-or-reexport",
+      "id": "e1434"
+    },
+    {
+      "source": "file:src/workbench.js",
+      "relation": "references_import",
+      "target": "file:src/provider-identity.js",
+      "refs": [
+        {
+          "path": "src/workbench.js",
+          "gitBlobSha": "354b3711e62a3f6eef74e4e3cf317c544887c4ff",
+          "line": 40,
+          "anchor": "from './provider-identity.js'"
+        }
+      ],
+      "specifier": "./provider-identity.js",
+      "basis": "lexical-static-import-or-reexport",
+      "id": "e1435"
+    },
+    {
+      "source": "evidence:local",
+      "relation": "fingerprints",
+      "target": "file:tests/p0-side-arc.test.js",
+      "refs": [
+        {
+          "path": "development/evidence/review.json",
+          "gitBlobSha": "f3e671e203da0999700c60081950fe0b52e016e2"
+        }
+      ],
+      "value": "d41fb50fc7b2aaa532925faa3de16d1a730fd8113db87997586f0553777faf09",
+      "id": "e1436"
+    },
+    {
+      "source": "flow:startup",
+      "relation": "traverses",
+      "target": "file:src/workbench.js",
+      "refs": [
+        {
+          "path": "src/workbench.js",
+          "gitBlobSha": "354b3711e62a3f6eef74e4e3cf317c544887c4ff",
+          "line": 884,
+          "anchor": "const ready="
+        }
+      ],
+      "basis": "reviewed-source-flow",
+      "id": "e0039"
+    },
+    {
+      "source": "flow:text",
+      "relation": "traverses",
+      "target": "file:src/workbench.js",
+      "refs": [
+        {
+          "path": "src/workbench.js",
+          "gitBlobSha": "354b3711e62a3f6eef74e4e3cf317c544887c4ff",
+          "line": 496,
+          "anchor": "async function send"
+        }
+      ],
+      "basis": "reviewed-source-flow",
+      "id": "e0043"
+    },
+    {
+      "source": "flow:image",
+      "relation": "traverses",
+      "target": "file:src/workbench.js",
+      "refs": [
+        {
+          "path": "src/workbench.js",
+          "gitBlobSha": "354b3711e62a3f6eef74e4e3cf317c544887c4ff",
+          "line": 459,
+          "anchor": "async function appendImages"
+        }
+      ],
+      "basis": "reviewed-source-flow",
+      "id": "e0050"
+    },
+    {
+      "source": "flow:storage",
+      "relation": "traverses",
+      "target": "file:src/persistence.js",
+      "refs": [
+        {
+          "path": "src/persistence.js",
+          "gitBlobSha": "e5d44137c5eae6562db584e5a914d3c97b83334e",
+          "line": 68,
+          "anchor": "export function snapshotWorkspace"
+        }
+      ],
+      "basis": "reviewed-source-flow",
+      "id": "e0053"
+    },
+    {
+      "source": "flow:storage",
+      "relation": "traverses",
+      "target": "file:src/persistence.js",
+      "refs": [
+        {
+          "path": "src/persistence.js",
+          "gitBlobSha": "e5d44137c5eae6562db584e5a914d3c97b83334e",
+          "line": 173,
+          "anchor": "export function createLocalStore"
+        }
+      ],
+      "basis": "reviewed-source-flow",
+      "id": "e0054"
+    },
+    {
+      "source": "flow:session",
+      "relation": "traverses",
+      "target": "file:src/workbench.js",
+      "refs": [
+        {
+          "path": "src/workbench.js",
+          "gitBlobSha": "354b3711e62a3f6eef74e4e3cf317c544887c4ff",
+          "line": 833,
+          "anchor": "const pageSession = createPageSession"
+        }
+      ],
+      "basis": "reviewed-source-flow",
+      "id": "e0060"
+    },
+    {
+      "source": "evidence:local",
+      "relation": "fingerprints",
+      "target": "file:index.html",
+      "refs": [
+        {
+          "path": "development/evidence/review.json",
+          "gitBlobSha": "f3e671e203da0999700c60081950fe0b52e016e2"
+        }
+      ],
+      "value": "8deaddbc8005d9a5b7be02893b55c5352d3d13fca8f52f697b74496ab8d13d5e",
+      "id": "e0678"
+    },
+    {
+      "source": "evidence:local",
+      "relation": "fingerprints",
+      "target": "file:src/persistence.js",
+      "refs": [
+        {
+          "path": "development/evidence/review.json",
+          "gitBlobSha": "f3e671e203da0999700c60081950fe0b52e016e2"
+        }
+      ],
+      "value": "478139273a3925a942e757830e0f307698818ddf5609247cfd965faa0a2c2d57",
+      "id": "e0716"
+    },
+    {
+      "source": "evidence:local",
+      "relation": "fingerprints",
+      "target": "file:src/settings-markup.js",
+      "refs": [
+        {
+          "path": "development/evidence/review.json",
+          "gitBlobSha": "f3e671e203da0999700c60081950fe0b52e016e2"
+        }
+      ],
+      "value": "744b060dea26d172d75163ff80e5c68a1320360fbafae0a817d3995e9fbb9f02",
+      "id": "e0724"
+    },
+    {
+      "source": "evidence:local",
+      "relation": "fingerprints",
+      "target": "file:src/stream-painter.js",
+      "refs": [
+        {
+          "path": "development/evidence/review.json",
+          "gitBlobSha": "f3e671e203da0999700c60081950fe0b52e016e2"
+        }
+      ],
+      "value": "93bbd70fa50d14613bc2dec8e7ce5c19efa13eebd45eb2e864fd2578d94ae37d",
+      "id": "e0726"
+    },
+    {
+      "source": "evidence:local",
+      "relation": "fingerprints",
+      "target": "file:src/stream.js",
+      "refs": [
+        {
+          "path": "development/evidence/review.json",
+          "gitBlobSha": "f3e671e203da0999700c60081950fe0b52e016e2"
+        }
+      ],
+      "value": "d28d9239a7964012ec63d4ad8234269f94fcae47a2ae799eea4df40004c8ea28",
+      "id": "e0727"
+    },
+    {
+      "source": "evidence:local",
+      "relation": "fingerprints",
+      "target": "file:src/styles.css",
+      "refs": [
+        {
+          "path": "development/evidence/review.json",
+          "gitBlobSha": "f3e671e203da0999700c60081950fe0b52e016e2"
+        }
+      ],
+      "value": "4e1a8ddfdb2bf7e61b53885d60d5ef613383b51009b9862505a3874691cb2695",
+      "id": "e0728"
+    },
+    {
+      "source": "evidence:local",
+      "relation": "fingerprints",
+      "target": "file:src/video-workspace.js",
+      "refs": [
+        {
+          "path": "development/evidence/review.json",
+          "gitBlobSha": "f3e671e203da0999700c60081950fe0b52e016e2"
+        }
+      ],
+      "value": "f239efee9bbc2563175eff9fbbf9455d806e94afdfdce9d5e08539eaf65502dc",
+      "id": "e0733"
+    },
+    {
+      "source": "evidence:local",
+      "relation": "fingerprints",
+      "target": "file:src/workbench.js",
+      "refs": [
+        {
+          "path": "development/evidence/review.json",
+          "gitBlobSha": "f3e671e203da0999700c60081950fe0b52e016e2"
+        }
+      ],
+      "value": "ade85545dcb8e9a572dfc6a4ca7a1864d9e8487317bebcccc1cb93649ac1aed2",
+      "id": "e0737"
+    }
+  ],
+  "counts": {
+    "files": 313,
+    "modules": 38,
+    "hosts": 38,
+    "nodes": 492,
+    "edges": 1436
+  }
+}
