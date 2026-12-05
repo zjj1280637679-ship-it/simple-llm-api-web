@@ -642,3 +642,64 @@ settings stay beside the composer. */
     }
   }
 }
+
+/* iOS Safari & mobile viewport polish: unified canvas bg, top/bottom atmospheric scrims, visual-offset pinning & zero-noise idle footer. */
+html,
+body {
+  background: var(--panel);
+  overscroll-behavior-y: none;
+}
+@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    background: #161816;
+  }
+}
+.top {
+  top: calc(var(--visual-offset-top, 0px) + max(10px, env(safe-area-inset-top)));
+}
+.shell:not(.navigation-in-flow)::before {
+  content: "";
+  position: fixed;
+  z-index: 38;
+  top: var(--visual-offset-top, 0px);
+  left: 0;
+  right: 0;
+  height: calc(var(--navigation-clearance, 76px) + 14px);
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--panel) 72%, rgba(255, 255, 255, 0.92) 88%, rgba(255, 255, 255, 0) 100%);
+}
+.shell:not(.composer-in-flow)::after {
+  content: "";
+  position: fixed;
+  z-index: 32;
+  left: 0;
+  right: 0;
+  bottom: var(--keyboard-inset, 0px);
+  height: calc(var(--composer-clearance, 88px) + 14px);
+  pointer-events: none;
+  background: linear-gradient(0deg, var(--panel) 72%, rgba(255, 255, 255, 0.92) 88%, rgba(255, 255, 255, 0) 100%);
+}
+@media (prefers-color-scheme: dark) {
+  .shell:not(.navigation-in-flow)::before {
+    background: linear-gradient(180deg, #161816 72%, rgba(22, 24, 22, 0.92) 88%, rgba(22, 24, 22, 0) 100%);
+  }
+  .shell:not(.composer-in-flow)::after {
+    background: linear-gradient(0deg, #161816 72%, rgba(22, 24, 22, 0.92) 88%, rgba(22, 24, 22, 0) 100%);
+  }
+}
+.compose-metrics[hidden] {
+  display: none !important;
+}
+.composer-area .local-save-notice:not([hidden]) {
+  border-radius: 999px;
+  font-size: 11.5px;
+  padding: 5px 12px;
+}
+.shell.keyboard-open .composer-area {
+  bottom: calc(var(--keyboard-inset, 0px) + 8px);
+}
+.shell.keyboard-open .compose-metrics,
+.shell.keyboard-open .local-save-notice {
+  display: none !important;
+}

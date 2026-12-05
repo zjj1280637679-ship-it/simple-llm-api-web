@@ -404,7 +404,7 @@ function render(scrollEnd = false) {
 <div class="right-actions">${page === 'image' ? sizeMarkup() : reasoningMarkup()}${d.busy ? '<button class="send" data-action="cancel" aria-label="取消请求" title="取消请求">■</button>' : `<button class="send" data-action="send" aria-label="${page === 'image' ? '生成图片' : '发送消息'}" title="${page === 'image' ? '生成图片' : '发送消息'}">${icon('up')}</button>`}</div>
 </div>
 </div>
-<div class="compose-metrics">${replyMetricsMarkup(d.lastMetrics)}</div>
+<div class="compose-metrics"${d.lastMetrics ? '' : ' hidden'}>${replyMetricsMarkup(d.lastMetrics)}</div>
 </footer>
 </main>`;
   for(const item of expanded){const target=app.querySelector(`[data-interaction-card="${item.card}"] details[data-setting-section="${item.section}"]`);if(target)target.open=true;}
@@ -716,7 +716,7 @@ function updateField(e) {
     return;
   }
   if(!d)return;
-  if (t.id === 'draft') { d.draft = t.value; resizeDraft(t);book.touch(d); saveLocal(false,true); return; }
+  if (t.id === 'draft') { if (localRestored) { localRestored = false; setStorageStatus(storageState); } d.draft = t.value; resizeDraft(t);book.touch(d); saveLocal(false,true); return; }
   const id = Number(t.dataset.card), key = t.dataset.key, card = getCard(id);
   if (!card || id !== activeCardId(d) || !key || d.busy) return;
   void dispatchCardAction({id,action:'field.change',args:{key,value:t.value}},d);

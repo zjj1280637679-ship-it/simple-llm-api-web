@@ -153,16 +153,20 @@ function syncFloatingNavigation() {
     // Follow the keyboard-sized visual viewport, not pinch-zoom panning.
     const keyboardViewport = visual && Math.abs((visual.scale || 1) - 1) < 0.01;
     const viewportHeight = keyboardViewport ? visual.height : window.innerHeight;
+    const visualOffsetTop = keyboardViewport ? Math.max(0, visual.offsetTop || 0) : 0;
     const bottomInset = keyboardViewport ? Math.max(0, window.innerHeight - visual.height - visual.offsetTop) : 0;
+    const keyboardOpen = Boolean(keyboardViewport && (window.innerHeight - visual.height > 100));
     app.style.setProperty('--keyboard-inset', `${Math.ceil(bottomInset)}px`);
+    app.style.setProperty('--visual-offset-top', `${Math.ceil(visualOffsetTop)}px`);
+    app.classList.toggle('keyboard-open', keyboardOpen);
     const navHeight = nav.getBoundingClientRect().height;
-    const navInFlow = navHeight > viewportHeight / 3;
+    const navInFlow = !keyboardOpen && navHeight > viewportHeight / 3;
     app.classList.toggle('navigation-in-flow', navInFlow);
     const composerHeight = composer?.getBoundingClientRect().height || 0;
-    const composerInFlow = composerHeight + (navInFlow ? 0 : navHeight) > viewportHeight * 0.65;
+    const composerInFlow = keyboardOpen ? composerHeight > viewportHeight * 0.85 : composerHeight + (navInFlow ? 0 : navHeight) > viewportHeight * 0.65;
     app.classList.toggle('composer-in-flow', composerInFlow);
-    const top = navInFlow ? 0 : Math.ceil(nav.getBoundingClientRect().bottom + 12);
-    const bottom = !composer || composerInFlow ? 0 : Math.ceil(window.innerHeight - composer.getBoundingClientRect().top + 12);
+    const top = navInFlow ? 0 : Math.max(0, Math.ceil(nav.getBoundingClientRect().bottom - visualOffsetTop + 12));
+    const bottom = !composer || composerInFlow ? 0 : Math.max(0, Math.ceil(window.innerHeight - composer.getBoundingClientRect().top + 12));
     app.style.setProperty('--navigation-clearance', `${top}px`);
     app.style.setProperty('--composer-clearance', `${bottom}px`);
     recordScrollDiagnostic('geometry-measured');

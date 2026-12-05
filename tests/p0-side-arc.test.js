@@ -99,3 +99,38 @@ test('editorial craft polish enforces concentric radii, tabular numerals, CJK rh
   assert.match(css, /@media \(prefers-reduced-motion: no-preference\)/);
   assert.match(css, /@starting-style/);
 });
+
+import { createCanvasGeometry } from '../src/canvas-geometry.js';
+test('iOS Safari software keyboard keeps composer & nav pinned with visual-offset-top, hides empty metrics, and paints top scrim', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
+  assert.match(html, /viewport-fit=cover/);
+  assert.doesNotMatch(html, /interactive-widget=resizes-content/);
+  assert.match(css, /\.shell:not\(\.navigation-in-flow\)::before/);
+  assert.match(css, /\.compose-metrics\[hidden\]/);
+  assert.match(css, /\.shell\.keyboard-open \.composer-area/);
+
+  const classes = new Set(), styles = {};
+  const nav = { getBoundingClientRect: () => ({ height: 48, top: 499, bottom: 547 }), contains: () => false };
+  const composer = { getBoundingClientRect: () => ({ height: 135, top: 605, bottom: 740 }), contains: () => false };
+  const app = {
+    contains: () => true,
+    querySelector: s => s === '.top' ? nav : s === '.composer-area' ? composer : null,
+    classList: { toggle: (c, v) => v ? classes.add(c) : classes.delete(c), contains: c => classes.has(c) },
+    style: { setProperty: (k, v) => { styles[k] = v; } },
+    addEventListener: () => {}
+  };
+  const visual = { height: 300, offsetTop: 440, scale: 1, addEventListener: () => {} };
+  const geo = createCanvasGeometry({
+    app,
+    document: { activeElement: null, addEventListener: () => {} },
+    window: { innerHeight: 780, visualViewport: visual, addEventListener: () => {} }
+  });
+  geo.syncFloatingNavigation();
+  assert.ok(classes.has('keyboard-open'), 'marks keyboard-open when visualViewport shrinks >100px');
+  assert.ok(!classes.has('composer-in-flow'), 'does not drop composer into document flow during keyboard open');
+  assert.ok(!classes.has('navigation-in-flow'), 'does not drop top navigation into document flow during keyboard open');
+  assert.equal(styles['--visual-offset-top'], '440px');
+  assert.equal(styles['--keyboard-inset'], '40px');
+  assert.equal(styles['--navigation-clearance'], '119px');
+});
