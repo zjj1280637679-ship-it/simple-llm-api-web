@@ -1,11 +1,11 @@
 {
   "toolVersion": "1.0.1",
   "hostVersion": "1.0.1",
-  "startedAt": "2026-12-04T23:59:39.975Z",
-  "finishedAt": "2026-12-04T23:59:41.510Z",
+  "startedAt": "2026-12-05T06:37:54.849Z",
+  "finishedAt": "2026-12-05T06:37:56.434Z",
   "runtime": "v18.20.4",
-  "snapshotId": "v0.9.0-11818bfe7e2a",
-  "sourceCommit": "11818bfe7e2af616c4949be592af04e3bbc81389",
+  "snapshotId": "v0.9.0-be0243c6c454",
+  "sourceCommit": "be0243c6c45432a223796bf5845a659d75173fb5",
   "status": "PASS",
   "observed": {
     "cleanCopy": "MATCH",
@@ -24,7 +24,7 @@
     "knowledge/check.mjs": "d6adf601dacde89a1f078833398e141a7a1606090e129b951f24d35e25485ca1",
     "knowledge/query.mjs": "080c2ea7b893bf21cf859debe40fa5511ed1858d1af5ed466a298867ac74d685",
     "knowledge/verify.mjs": "c7e09570b3128b7cc38baf32146dbb976e87df787619440f437d219f3a1f9b56",
-    "knowledge/snapshots/v0.9.0-11818bfe7e2a/graph.json": "937dbf0a49a6e5503e46de65315eef1a049612d0d8b403cb9e916238a002acdd"
+    "knowledge/snapshots/v0.9.0-be0243c6c454/graph.json": "fb856cb745feb92b0df28833d48af5e7eb27c2e9b3692dabc8a4a260c0f909f2"
   },
   "scope": "Offline disposable-copy host. Checks navigation and structural/file-drift detection; no proof of complete semantic knowledge, original test truth or provider availability."
 }
